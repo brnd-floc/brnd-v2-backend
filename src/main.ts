@@ -30,6 +30,8 @@ import { AppModule } from './app.module';
 
 // Docs
 import { swaggerOptions } from './doc';
+import { blockedSeasonWrite } from './utils/season-closure';
+import type { Request, Response, NextFunction } from 'express';
 
 export const logger = new Logger('APIGateway');
 
@@ -61,6 +63,14 @@ async function bootstrap() {
         : [...domains.LOCAL, ...domains.STAGING],
 
       credentials: true,
+    });
+
+    app.use((request: Request, response: Response, next: NextFunction) => {
+      if (blockedSeasonWrite(request.method, request.path)) {
+        response.status(410).json({ error: 'SEASON_CLOSED', message: 'Season 2 has ended. The archive remains available.' });
+        return;
+      }
+      next();
     });
 
     await app.listen(getConfig().runtime.port);

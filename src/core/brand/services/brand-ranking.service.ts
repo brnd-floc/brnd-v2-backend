@@ -1,3 +1,4 @@
+import { seasonClosed } from '../../../utils/season-closure';
 import { Injectable } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -19,6 +20,7 @@ export class BrandRankingService {
    */
   @Cron(CronExpression.EVERY_HOUR)
   async updateGlobalRankingsScheduled(): Promise<void> {
+    if (seasonClosed()) return;
     logger.log('🏆 [SCHEDULER] Starting scheduled global brand rankings update...');
 
     try {
