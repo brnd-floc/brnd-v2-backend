@@ -1,3 +1,4 @@
+import { seasonClosed } from '../../../utils/season-closure';
 // src/core/notification/services/farcaster-notification.service.ts
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -101,6 +102,7 @@ export class FarcasterNotificationService {
     targetUrl: string,
     notificationId: string,
   ): Promise<{ sent: number; failed: number; rateLimited: number }> {
+    if (seasonClosed()) return { sent: 0, failed: 0, rateLimited: 0 };
     // Validate content against Farcaster limits
     this.validateNotificationContent(title, body, notificationId);
 
@@ -205,6 +207,7 @@ export class FarcasterNotificationService {
     targetUrl: string,
     notificationId: string,
   ): Promise<{ sent: number; failed: number; rateLimited: number }> {
+    if (seasonClosed()) return { sent: 0, failed: 0, rateLimited: 0 };
     // Validate content against Farcaster limits
     this.validateNotificationContent(title, body, notificationId);
 
@@ -373,6 +376,7 @@ export class FarcasterNotificationService {
     targetUrl: string = 'https://brnd.land',
     notificationId: string,
   ): Promise<{ sent: boolean; message: string }> {
+    if (seasonClosed()) return { sent: false, message: 'Season closed' };
     // Validate content against Farcaster limits
     this.validateNotificationContent(title, body, notificationId);
 

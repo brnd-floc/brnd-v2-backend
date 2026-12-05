@@ -1,3 +1,4 @@
+import { seasonClosed } from '../../utils/season-closure';
 import { Injectable } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -32,6 +33,7 @@ export class DailyService {
     timeZone: 'UTC',
   })
   async handleDailyReset(): Promise<void> {
+    if (seasonClosed()) return;
     console.log(
       '🌅 [CRON] Daily reset cron job triggered at:',
       new Date().toISOString(),

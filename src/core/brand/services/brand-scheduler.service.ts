@@ -1,3 +1,4 @@
+import { seasonClosed } from '../../../utils/season-closure';
 // Create a new service: src/core/brand/services/brand-scheduler.service.ts
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
@@ -33,6 +34,7 @@ export class BrandSchedulerService {
    */
   @Cron('0 0 * * *', { timeZone: 'UTC' }) // Every day at midnight UTC
   async handlePeriodEnd() {
+    if (seasonClosed()) return;
     const now = new Date();
     console.log(
       '🕐 [CRON] Daily period end cron job triggered at:',
@@ -249,6 +251,7 @@ export class BrandSchedulerService {
    */
   @Cron('0 17 * * *', { timeZone: 'UTC' }) // Every day at 5 PM UTC
   async sendDailyVoteReminder() {
+    if (seasonClosed()) return;
     console.log(
       '🔔 [CRON] Daily vote reminder cron job triggered at:',
       new Date().toISOString(),
@@ -334,6 +337,7 @@ export class BrandSchedulerService {
    */
   @Cron('5 * * * *', { timeZone: 'UTC' })
   async sendAdminStatusNotification() {
+    if (seasonClosed()) return;
     const now = new Date();
     console.log(
       '🔔 [CRON] Admin status notification triggered at:',
